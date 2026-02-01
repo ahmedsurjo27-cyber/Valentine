@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+    }
+    body {
+        background-image: url('https://image2url.com/r2/default/images/1769956969185-f127588d-ae63-40dc-b773-d760184e44c5.webp');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #c2185b;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        position: relative;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.85);
+        z-index: -1;
+    }
+    .container {
+        width: 100%;
+        max-width: 800px;
+        background-color: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(194, 24, 91, 0.3);
+        padding: 20px 25px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(5px);
+        border: 2px solid rgba(255, 182, 193, 0.3);
+    }
+    .page {
+        display: none;
+    }
+    .active {
+        display: block;
+        animation: fadeIn 0.8s ease;
+    }
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+        color: #d81b60;
+        text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+    }
+    p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: #5d4037;
+    }
+    .pet-image {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin: 15px auto;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border: 5px solid #ffcdd2;
+        object-fit: cover;
+        background-color: white;
+    }
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    .btn {
+        padding: 12px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        min-width: 120px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        white-space: nowrap;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+    .yes-btn { background-color: #4CAF50; color: white; }
+    .yes-btn:hover { background-color: #388E3C; transform: scale(1.05); }
+    .no-btn { background-color: #f44336; color: white; }
+    .no-btn:hover { background-color: #d32f2f; transform: scale(1.05); }
+    .next-btn { background-color: #ff9800; color: white; }
+    .next-btn:hover { background-color: #f57c00; transform: scale(1.05); }
+    .try-again-btn { background-color: #9C27B0; color: white; }
+    .heart { color: #e91e63; font-size: 2rem; animation: heartbeat 1.5s infinite; display: inline-block; }
+    .cat-emoji { font-size: 5rem; margin: 20px 0; }
+    .angry { color: #f44336; }
+    .happy { color: #4CAF50; }
+    .love { color: #e91e63; }
+    .image-caption { 
+        font-style: italic; 
+        color: #757575; 
+        margin-top: 10px; 
+        font-size: 0.95rem;
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: 5px 10px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        5% { transform: scale(1.2); }
+        10% { transform: scale(1.1); }
+        15% { transform: scale(1.3); }
+        50% { transform: scale(1); }
+        100% { transform: scale(1); }
+    }
+
+    /* Responsive styles */
+    @media (max-width: 600px) {
+        h1 { font-size: 1.6rem; }
+        p { font-size: 1rem; }
+        .cat-emoji { font-size: 4rem; }
+        .btn { padding: 10px 20px; font-size: 1rem; min-width: 100px; }
+        .container { padding: 15px 20px; }
+        body::before {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+    }
+    @media (max-width: 400px) {
+        h1 { font-size: 1.4rem; }
+        p { font-size: 0.95rem; }
+        .cat-emoji { font-size: 3.5rem; }
+        .btn { padding: 8px 15px; font-size: 0.95rem; min-width: 90px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Page 1 -->
+    <div class="page active" id="page1">
+        <h1>Hey! <span class="heart">❤️</span></h1>
+        <p>I made something special for you</p>
+        <p>Do you wanna see?</p>
+        <div class="cat-emoji">🐱</div>
+        <p class="image-caption">A curious cat wondering what's inside...</p>
+        <div class="buttons">
+            <button class="btn yes-btn" onclick="showPage('page3')">Yes</button>
+            <button class="btn no-btn" onclick="showPage('page2')">No</button>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page" id="page2">
+        <h1>Hey! That's not nice <span class="heart angry">💔</span></h1>
+        <p>You broke the cat's heart!</p>
+        <div class="cat-emoji angry">😾</div>
+        <p class="image-caption">This cat is NOT happy with your choice!</p>
+        <div class="buttons">
+            <button class="btn try-again-btn" onclick="showPage('page1')">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="page3">
+        <h1>Yay! <span class="heart">❤️</span></h1>
+        <p>Look at these adorable pets in love!</p>
+        <div class="cat-emoji love">🐱❤️🐶</div>
+        <p class="image-caption">A cat and dog showing that love knows no boundaries!</p>
+        <div class="buttons">
+            <button class="btn next-btn" onclick="showPage('page4')">Next</button>
+        </div>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page" id="page4">
+        <h1>So... <span class="heart">❤️</span></h1>
+        <p>There's something important I want to ask you</p>
+        <div class="cat-emoji">🐈</div>
+        <p class="image-caption">This nervous cat has a very important question...</p>
+        <p>Will you be my Valentine?</p>
+        <div class="buttons">
+            <button class="btn yes-btn" onclick="showPage('page6')">Yes</button>
+            <button class="btn no-btn" id="noBtn4">No</button>
+        </div>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="page" id="page5">
+        <h1>Wrong answer! <span class="heart angry">🔫</span></h1>
+        <p>Think again before you break my heart!</p>
+        <div class="cat-emoji angry">🐕‍🦺</div>
+        <p class="image-caption">This dog is giving you a serious warning look!</p>
+        <div class="buttons">
+            <button class="btn try-again-btn" onclick="showPage('page4')">I'll reconsider</button>
+        </div>
+    </div>
+
+    <!-- Page 6 -->
+    <div class="page" id="page6">
+        <h1>You made me so happy! <span class="heart">😻</span></h1>
+        <p>My heart is filled with joy!</p>
+        <div class="cat-emoji happy">🐶💖</div>
+        <p class="image-caption">A happy dog celebrating your yes!</p>
+        <div class="buttons">
+            <button class="btn next-btn" onclick="showPage('page7')">Next</button>
+        </div>
+    </div>
+
+    <!-- Page 7 - Full Speech -->
+    <div class="page" id="page7">
+        <h1>To My Beautiful Keziah <span class="heart">❤️</span></h1>
+        <div style="background-color: rgba(252, 228, 236, 0.9); padding: 25px; border-radius: 20px; margin: 30px 0; text-align: left; border: 2px solid rgba(216, 27, 96, 0.2);">
+            <p>My dearest love,</p>
+            <p>From the moment you came into my life, everything changed for the better. You filled my life with happiness, I never thought that I could get a girl like you. It feels like a dream that I am dating a pretty girl like you.</p>
+            <p>Your love is the greatest gift I've ever received. Every day with you feels like a beautiful dream. You understand me in ways no one else does, you support me through everything, and you make me a better person just by being you.</p>
+            <p>On this Valentine's Day, I want to promise you that I will always cherish you, respect you, and love you with all my heart. You are my blessing, my safest place, and my super beautiful wife. Forgive me if I ever hurt you my baby.</p>
+            <p>Thank you for being you, and thank you for choosing me. I love you to infinity and beyond.</p>
+            <p>Forever yours,</p>
+            <p>Your loving Surjo <span class="heart">❤️</span></p>
+        </div>
+        <div class="cat-emoji love">🐱❤️🐶</div>
+        <p class="image-caption">Just like these happy pets, we're perfect together!</p>
+        <div class="buttons" style="margin-top: 20px;">
+            <button class="btn next-btn" onclick="showPage('page8')">See Your Gift 🎁</button>
+        </div>
+        <div style="margin-top: 30px; font-size: 1rem; color: #757575; background-color: rgba(255, 255, 255, 0.7); padding: 10px; border-radius: 10px;">
+            Made with <span class="heart">❤️</span> for the most amazing girlfriend
+        </div>
+    </div>
+
+    <!-- Page 8 - Gifts -->
+    <div class="page" id="page8">
+        <h1>Choose Your Gift <span class="heart">🎁</span></h1>
+        <p>Hover and click a gift to see your surprise!</p>
+        <div class="buttons">
+            <button class="btn yes-btn" onclick="showPage('gift1')">🎁 Infinite Kisses</button>
+            <button class="btn yes-btn" onclick="showPage('gift2')">🎁 Infinite Hugs</button>
+            <button class="btn yes-btn" onclick="showPage('gift3')">🎁 Woah! You won the best gift 69</button>
+        </div>
+        <div class="buttons" style="margin-top: 15px;">
+            <button class="btn yes-btn" onclick="showPage('page1')">Start Over</button>
+        </div>
+    </div>
+
+    <!-- Gift 1 -->
+    <div class="page" id="gift1">
+        <h1>Infinite Kisses ❤️</h1>
+        <p>Here comes a never-ending shower of kisses just for you!</p>
+        <div class="cat-emoji love">😘💋😘💋</div>
+        <div class="buttons">
+            <button class="btn next-btn" onclick="showPage('page8')">Back</button>
+        </div>
+    </div>
+
+    <!-- Gift 2 -->
+    <div class="page" id="gift2">
+        <h1>Infinite Hugs 🤗</h1>
+        <p>Wrap yourself in endless warm hugs!</p>
+        <div class="cat-emoji love">🤗🤗🤗</div>
+        <div class="buttons">
+            <button class="btn next-btn" onclick="showPage('page8')">Back</button>
+        </div>
+    </div>
+
+    <!-- Gift 3 -->
+    <div class="page" id="gift3">
+        <h1>Woah! You won the best gift 69 🏆</h1>
+        <p>This is super special, just like you! 🎉</p>
+        <div class="cat-emoji love">🎁✨🎉</div>
+        <div class="buttons">
+            <button class="btn next-btn" onclick="showPage('page8')">Back</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+// No button moves away
+document.getElementById('noBtn4').addEventListener('mouseover', function(){
+    const x = Math.random()*(window.innerWidth-120);
+    const y = Math.random()*(window.innerHeight-50);
+    this.style.position='fixed';
+    this.style.left = x+'px';
+    this.style.top = y+'px';
+});
+document.getElementById('noBtn4').addEventListener('click', function(){
+    showPage('page5');
+    this.style.position='';
+    this.style.left='';
+    this.style.top='';
+});
+</script>
+</body>
+</html>
